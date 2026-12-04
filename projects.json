@@ -1,0 +1,52 @@
+{
+  "projects": [
+    {
+      "id": "ashlar",
+      "name": "Ashlar",
+      "tagline": "The rules for designing and building software with agents.",
+      "statement": ["The rules for designing and building software", "with agents."],
+      "docs": "https://ashlar.kurvball.ca",
+      "card": { "title": "Terminal", "lines": [["$", "pnpm exec ashlar check"], ["", "Ashlar checked 3 files in 0.1 s: 1 count rose."], ["", ""], ["!", "no-comment in src/discount.ts: 1, up from 0"], ["", "  src/discount.ts:3:1"]] }
+    },
+    {
+      "id": "rehearse",
+      "name": "Rehearse",
+      "tagline": "Rehearse a change before it ships.",
+      "statement": ["Rehearse a change", "before it ships."],
+      "docs": "https://rehearse.kurvball.ca",
+      "card": { "title": "Terminal", "lines": [["$", "rehearse compare --base main"]] }
+    },
+    {
+      "id": "cast",
+      "name": "Cast",
+      "tagline": "One versioned definition of what each agent is told.",
+      "statement": ["One versioned definition of", "what each agent is told."],
+      "docs": "https://cast.kurvball.ca",
+      "card": { "title": "greeter.ts", "lines": [["", "export const greeter = role({"], ["", "  id: 'greeter',"], ["", "  version: 1,"], ["", "  told: ["], ["", "    identity('You greet people who join the team.'),"]] }
+    },
+    {
+      "id": "oriel",
+      "name": "Oriel",
+      "tagline": "A React UI library for AI products.",
+      "statement": ["A React UI library for the moments a person", "watches agents work."],
+      "docs": "https://oriel.kurvball.ca",
+      "card": { "title": "Terminal", "lines": [["$", "pnpm exec oriel record session.jsonl > session.json"]] }
+    },
+    {
+      "id": "marquee",
+      "name": "Marquee",
+      "tagline": "Release a project through the rings it chooses.",
+      "statement": ["Release a project", "through the rings it chooses."],
+      "docs": "https://marquee.kurvball.ca",
+      "card": { "title": "marquee.yaml", "lines": [["", "lines:"], ["", "  release: release/{major}.x"], ["", "units:"], ["", "  package: { kind: npm }"], ["", "gates:"], ["", "  ashlar: { at: [pr], run: pnpm exec ashlar check --json }"]] }
+    },
+    {
+      "id": "template",
+      "name": "Template",
+      "tagline": "A Kurvball open-source project.",
+      "statement": ["A Kurvball", "open-source project."],
+      "docs": "https://github.com/kurvball",
+      "card": { "title": "Terminal", "lines": [["$", "pnpm install"]] }
+    }
+  ]
+}

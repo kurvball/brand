@@ -1,0 +1,19 @@
+---
+// kurvball.ca beside the project's own links, as the changelog's top row links home.
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+---
+
+<a class="kb-home" href="https://www.kurvball.ca">kurvball.ca</a>
+<Default />
+
+<style>
+  .kb-home {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .kb-home:hover {
+    color: var(--sl-color-white);
+  }
+</style>

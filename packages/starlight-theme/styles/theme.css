@@ -1,0 +1,249 @@
+/* Kurvball's materials on Starlight: paper, ink and Sage, hairlines, Agreement Green as the only accent, code on
+   Deep Forest, mono for record, and Source Serif 4 once per page, for its title. Dark is the Kurvball app's
+   evergreen, not grey. Starlight's own styles sit in cascade layers, so these unlayered rules win. */
+
+/* Dark: Starlight's default scheme. */
+:root {
+  --sl-color-accent-low: #0a4a41;
+  --sl-color-accent: #3c9d8e;
+  --sl-color-accent-high: #a3d2c9;
+  --sl-color-white: #f4faf7;
+  --sl-color-gray-1: #e8f4f1;
+  --sl-color-gray-2: #c6d9d3;
+  --sl-color-gray-3: #a9c3b9;
+  --sl-color-gray-4: #6f8f86;
+  --sl-color-gray-5: #315e50;
+  --sl-color-gray-6: #07352f;
+  --sl-color-black: #00231f;
+
+  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-bg-sidebar: var(--sl-color-black);
+  --sl-color-bg-inline-code: var(--sl-color-gray-6);
+  --sl-color-hairline-light: #3d6b5e;
+  --sl-color-hairline: var(--sl-color-gray-5);
+  --sl-color-hairline-shade: #001714;
+  --sl-color-backdrop-overlay: rgb(0 23 20 / 0.7);
+
+  --sl-font: 'Geist Variable', Geist, ui-sans-serif, system-ui, sans-serif;
+  --sl-font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --kb-font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+
+  --kb-green: #006f62;
+  --kb-amber: #f1cd86;
+  --kb-rust: #f1ada3;
+  --kb-tint: rgb(60 157 142 / 0.12);
+  --kb-rust-tint: rgb(180 83 44 / 0.16);
+  --kb-amber-line: rgb(241 205 134 / 0.4);
+  --kb-rust-line: rgb(241 173 163 / 0.45);
+
+  /* Headings one step quieter than Starlight's, so the serif title is the page's one statement. */
+  --sl-text-h2: var(--sl-text-2xl);
+  --sl-text-h3: var(--sl-text-xl);
+  --sl-text-h4: var(--sl-text-lg);
+  --sl-text-h5: var(--sl-text-base);
+}
+@media (min-width: 50em) {
+  :root {
+    --sl-text-h1: var(--sl-text-5xl);
+    --sl-text-h2: var(--sl-text-3xl);
+    --sl-text-h3: var(--sl-text-2xl);
+    --sl-text-h4: var(--sl-text-xl);
+  }
+}
+
+/* Light: paper and ink. */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #e8f4f1;
+  --sl-color-accent: #006f62;
+  --sl-color-accent-high: #00483f;
+  --sl-color-white: #1a1d1b;
+  --sl-color-gray-1: #2b302d;
+  --sl-color-gray-2: #3f4742;
+  --sl-color-gray-3: #5f6d65;
+  --sl-color-gray-4: #9fb0a8;
+  --sl-color-gray-5: #dcdfd9;
+  --sl-color-gray-6: #eeede8;
+  --sl-color-gray-7: #fcfcfa;
+  --sl-color-black: #f7f6f2;
+
+  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-bg-sidebar: var(--sl-color-black);
+  --sl-color-bg-inline-code: var(--sl-color-gray-6);
+  --sl-color-hairline-light: var(--sl-color-gray-5);
+  --sl-color-hairline: var(--sl-color-gray-5);
+  --sl-color-hairline-shade: #c5cac4;
+  --sl-color-backdrop-overlay: rgb(26 29 27 / 0.45);
+
+  --kb-amber: #8a5500;
+  --kb-rust: #7a3517;
+  --kb-tint: rgb(60 157 142 / 0.08);
+  --kb-rust-tint: rgb(180 83 44 / 0.07);
+  --kb-amber-line: rgb(138 85 0 / 0.35);
+  --kb-rust-line: rgb(180 83 44 / 0.4);
+}
+
+::selection {
+  background-color: #a3d2c9;
+  color: #00231f;
+}
+:focus-visible {
+  outline-color: var(--sl-color-accent);
+}
+
+/* The page title: the one serif statement. */
+h1#_top {
+  font-family: var(--kb-font-serif);
+  font-weight: 400;
+  letter-spacing: -0.022em;
+}
+.sl-markdown-content :is(h2, h3, h4, h5, h6) {
+  letter-spacing: -0.012em;
+}
+
+/* Links read as ink underlined in the accent; the accent never fills a surface on paper. */
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--sl-color-white);
+  text-decoration-color: var(--sl-color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Inline code: mono on a quiet chip. */
+.sl-markdown-content :not(pre) > code {
+  border-radius: 4px;
+  font-size: 0.875em;
+}
+
+/* The sidebar: the current page in ink with the changelog's 6px dot, never a filled bar. */
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+  position: relative;
+  color: var(--sl-color-white);
+  background-color: transparent;
+  font-weight: 500;
+}
+.sidebar-content a[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -0.1rem;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background-color: var(--sl-color-accent);
+}
+.sidebar-content ul ul li a[aria-current='page']::before {
+  inset-inline-start: calc(-1 * var(--sl-sidebar-item-padding-inline) - 3.5px);
+}
+.sidebar-content .large {
+  color: var(--sl-color-gray-3);
+  font-weight: 500;
+}
+
+/* The table of contents: the current heading underlined in the accent. */
+starlight-toc a[aria-current='true'],
+starlight-toc a[aria-current='true']:hover {
+  color: var(--sl-color-white);
+  text-decoration: underline 1px var(--sl-color-accent);
+  text-underline-offset: 5px;
+}
+
+/* Asides: a hairline box with a coloured title, no thick bar. Rust only where work could be lost. */
+.starlight-aside {
+  border: 1px solid var(--sl-color-asides-border);
+  border-radius: 10px;
+  color: var(--sl-color-gray-2);
+}
+.starlight-aside--note {
+  --sl-color-asides-text-accent: var(--sl-color-accent);
+  --sl-color-asides-border: var(--sl-color-hairline);
+  background-color: transparent;
+}
+.starlight-aside--tip {
+  --sl-color-asides-text-accent: var(--sl-color-accent);
+  --sl-color-asides-border: var(--sl-color-hairline);
+  background-color: var(--kb-tint);
+}
+.starlight-aside--caution {
+  --sl-color-asides-text-accent: var(--kb-amber);
+  --sl-color-asides-border: var(--kb-amber-line);
+  background-color: transparent;
+}
+.starlight-aside--danger {
+  --sl-color-asides-text-accent: var(--kb-rust);
+  --sl-color-asides-border: var(--kb-rust-line);
+  background-color: var(--kb-rust-tint);
+}
+:root[data-theme='light'] .starlight-aside--note,
+:root[data-theme='light'] .starlight-aside--tip {
+  --sl-color-asides-text-accent: var(--sl-color-accent);
+}
+
+/* Badges, such as Added in: mono pills on a hairline. */
+:root {
+  --sl-badge-default-border: var(--sl-color-hairline);
+  --sl-badge-default-bg: transparent;
+  --sl-badge-default-text: var(--sl-color-gray-3);
+  --sl-badge-note-border: var(--sl-color-hairline);
+  --sl-badge-note-bg: transparent;
+  --sl-badge-note-text: var(--sl-color-accent-high);
+  --sl-badge-tip-border: var(--sl-color-hairline);
+  --sl-badge-tip-bg: var(--kb-tint);
+  --sl-badge-tip-text: var(--sl-color-accent-high);
+  --sl-badge-success-border: var(--sl-color-hairline);
+  --sl-badge-success-bg: var(--kb-tint);
+  --sl-badge-success-text: var(--sl-color-accent-high);
+  --sl-badge-caution-border: var(--kb-amber-line);
+  --sl-badge-caution-bg: transparent;
+  --sl-badge-caution-text: var(--kb-amber);
+  --sl-badge-danger-border: var(--kb-rust-line);
+  --sl-badge-danger-bg: var(--kb-rust-tint);
+  --sl-badge-danger-text: var(--kb-rust);
+}
+:root[data-theme='light'] {
+  --sl-badge-default-bg: transparent;
+  --sl-badge-note-bg: transparent;
+  --sl-badge-note-text: var(--sl-color-gray-3);
+  --sl-badge-tip-bg: var(--kb-tint);
+  --sl-badge-tip-text: var(--sl-color-accent);
+  --sl-badge-success-bg: var(--kb-tint);
+  --sl-badge-success-text: var(--sl-color-accent);
+  --sl-badge-caution-bg: transparent;
+  --sl-badge-danger-bg: var(--kb-rust-tint);
+}
+.sl-badge {
+  border-radius: 999px;
+  font-family: var(--sl-font-mono);
+}
+
+/* Tabs, as in PackageManagerTabs: the open tab underlined in the accent. */
+starlight-tabs [role='tab'][aria-selected='true'] {
+  border-color: var(--sl-color-accent);
+  color: var(--sl-color-white);
+}
+
+/* Tables: hairlines only. */
+.sl-markdown-content table:not(:where(.not-content *)) th {
+  color: var(--sl-color-gray-3);
+  font-weight: 400;
+}
+.sl-markdown-content table:not(:where(.not-content *)) :is(th, td) {
+  border-color: var(--sl-color-hairline);
+}
+.sl-markdown-content table:not(:where(.not-content *)) tr:nth-child(2n) {
+  background-color: transparent;
+}
+
+/* Pagination and the edit link: hairline boxes and Sage meta. */
+.pagination-links a {
+  border-color: var(--sl-color-hairline);
+  box-shadow: none;
+}
+.pagination-links a:hover {
+  border-color: var(--sl-color-accent);
+}

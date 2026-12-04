@@ -1,0 +1,45 @@
+---
+// Starlight's footer, then one line in mono that says whose project this is.
+import Default from '@astrojs/starlight/components/Footer.astro';
+import kurvball from '../marks/kurvball.svg?raw';
+
+const { siteTitle } = Astro.locals.starlightRoute;
+---
+
+<Default />
+<p class="kb-made">
+  <a href="https://www.kurvball.ca"><span class="kb-k" aria-hidden="true" set:html={kurvball} />Kurvball</a>
+  <span>open source · {siteTitle} is MIT-licensed</span>
+</p>
+
+<style>
+  .kb-made {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    color: var(--sl-color-gray-3);
+    font-family: var(--sl-font-mono);
+    font-size: var(--sl-text-xs);
+  }
+  .kb-made a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--sl-color-white);
+    text-decoration: none;
+  }
+  .kb-k {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
+  .kb-k :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

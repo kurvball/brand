@@ -1,0 +1,45 @@
+---
+title: CLI
+description: Every ashlar command and its flags, generated from the usage text the command prints.
+---
+
+import { Badge, Code, Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+
+Run every command from inside the repository, through your package manager: `pnpm exec ashlar`,
+`yarn ashlar` or `npx --no-install ashlar`.
+
+| Exit code | Means |
+| --- | --- |
+| 0 | It did what it was asked, and nothing failed. |
+| 1 | It ran, and something failed: a count rose, a reach stopped, the guide is stale. |
+| 2 | It couldn't run: the config or the command line is wrong. It says why on stderr. |
+
+## ashlar check
+
+<Badge text="Added in: v0.1.0" variant="note" /> <Badge text="Added in: unreleased" variant="caution" />
+
+<Code code="ashlar check [--shrink] [--accept-rise] [--json]" lang="sh" title="Terminal" />
+
+Runs the rules and the import graph, and fails when a file's count rises above what the baseline holds for that file.
+
+## Install
+
+<Tabs syncKey="package-managers">
+  <TabItem label="pnpm">
+    ```sh title="Terminal"
+    pnpm add -D @kurvball/ashlar
+    ```
+  </TabItem>
+  <TabItem label="npm">
+    ```sh title="Terminal"
+    npm install --save-dev @kurvball/ashlar
+    ```
+  </TabItem>
+</Tabs>
+
+## Asides
+
+<Aside type="note">A fact the reader needs next.</Aside>
+<Aside type="tip">A shorter way to do it.</Aside>
+<Aside type="caution">Something that could surprise.</Aside>
+<Aside type="danger">Something that loses work.</Aside>

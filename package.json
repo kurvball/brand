@@ -1,0 +1,30 @@
+{
+  "name": "@kurvball/brand",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The marks, favicons, social previews and shared docs theme of Kurvball's open-source projects.",
+  "license": "MIT",
+  "author": "David-Alexandre Guenette",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kurvball/brand.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "assets": "node scripts/assets.mjs",
+    "check:names": "node scripts/private-names.ts",
+    "test": "pnpm --filter @kurvball/starlight-theme test",
+    "example:build": "pnpm --filter starlight-example build",
+    "example:dev": "pnpm --filter starlight-example dev"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "@fontsource-variable/source-serif-4": "5.3.1",
+    "geist": "1.9.2",
+    "opentype.js": "1.3.4"
+  }
+}

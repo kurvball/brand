@@ -1,0 +1,58 @@
+{
+  "name": "@kurvball/starlight-theme",
+  "version": "0.1.0",
+  "description": "Kurvball's brand for the Starlight docs of its open-source projects: colours, type, code blocks, and each project's mark and version in the header.",
+  "keywords": [
+    "astro",
+    "starlight",
+    "starlight-plugin",
+    "theme",
+    "kurvball"
+  ],
+  "license": "MIT",
+  "author": "David-Alexandre Guenette",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kurvball/brand.git",
+    "directory": "packages/starlight-theme"
+  },
+  "homepage": "https://github.com/kurvball/brand/tree/main/packages/starlight-theme",
+  "bugs": {
+    "url": "https://github.com/kurvball/brand/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.mjs"
+    },
+    "./components/*": "./components/*",
+    "./styles/*": "./styles/*",
+    "./marks/*": "./marks/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.mjs",
+    "index.d.ts",
+    "virtual.d.ts",
+    "components",
+    "styles",
+    "marks",
+    "LICENSE",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@astrojs/starlight": ">=0.43.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "@fontsource-variable/source-serif-4": "5.3.1"
+  }
+}
