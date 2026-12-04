@@ -31,3 +31,9 @@ test('npm publishes only through trusted publishing, with provenance', () => {
   assert.equal(publishesTrusted('10.9.2'), false);
   assert.ok(publishArgs('x.tgz', 'latest').includes('--provenance'));
 });
+
+test('the theme ships the same trademark terms as the repository', () => {
+  const root = readFileSync(new URL('../TRADEMARKS.md', import.meta.url), 'utf8');
+  const shipped = readFileSync(new URL('../packages/starlight-theme/TRADEMARKS.md', import.meta.url), 'utf8');
+  assert.equal(shipped, root);
+});

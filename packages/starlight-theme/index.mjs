@@ -1,6 +1,3 @@
-// @kurvball/starlight-theme: Kurvball's brand for the Starlight docs of its open-source projects.
-// One plugin call sets the colours, the type, the code blocks, the project's mark and version in the header,
-// a link to kurvball.ca beside the social icons and a Kurvball line under every page.
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -9,9 +6,6 @@ export const PROJECTS = ['ashlar', 'rehearse', 'cast', 'oriel', 'marquee', 'temp
 const VIRTUAL = 'virtual:kurvball-starlight-theme/config';
 const PKG = '@kurvball/starlight-theme';
 
-// Code blocks sit on Deep Forest in both colour schemes, coloured from Kurvball's greens with amber for strings
-// and rust only for what was removed or is invalid. The theme is plain data, so the config stays serializable and
-// Starlight's <Code> component keeps working without an ec.config.mjs.
 const forest = {
   name: 'kurvball-forest',
   type: 'dark',
@@ -97,10 +91,6 @@ function virtualConfig(config) {
   };
 }
 
-/**
- * @param {{ project: string, version?: string, mark?: string }} options
- * @returns {import('@astrojs/starlight/types').StarlightPlugin}
- */
 export default function kurvballTheme(options) {
   const project = options?.project;
   if (typeof project !== 'string' || !/^[a-z][a-z0-9-]*$/.test(project)) {
@@ -131,7 +121,6 @@ export default function kurvballTheme(options) {
         const ec = config.expressiveCode;
         updateConfig({
           customCss: [`${PKG}/styles/fonts.css`, `${PKG}/styles/theme.css`, ...(config.customCss ?? [])],
-          // A project's own overrides still win.
           components: {
             SiteTitle: `${PKG}/components/SiteTitle.astro`,
             SocialIcons: `${PKG}/components/SocialIcons.astro`,

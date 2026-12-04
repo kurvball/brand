@@ -69,3 +69,8 @@ test("a new project's mark is read from its path", () => {
   const id = vite[0].resolveId('virtual:kurvball-starlight-theme/config');
   assert.match(vite[0].load(id), /<svg xmlns/);
 });
+
+test("the code block options survive JSON, so Starlight's <Code> needs no ec.config.mjs", () => {
+  const { update } = setUp(kurvballTheme({ project: 'ashlar' }));
+  assert.deepEqual(JSON.parse(JSON.stringify(update.expressiveCode)), update.expressiveCode);
+});

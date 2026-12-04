@@ -1,0 +1,57 @@
+name: Bug report
+description: The docs theme, or a file in the kit, does something wrong.
+title: 'Bug: '
+labels: ['bug', 'needs-triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One bug per issue, please. A question or an idea goes to [Discussions](https://github.com/kurvball/brand/discussions) instead. For a security problem, don't open an issue: see the [security policy](https://github.com/kurvball/brand/security/policy). Write the report yourself: see the [AI policy](https://github.com/kurvball/brand/blob/main/AI_POLICY.md).
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - The docs theme (@kurvball/starlight-theme)
+        - A mark, lockup or favicon
+        - A social preview or README header
+        - The usage rules or the docs
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What you saw. For the theme, a screenshot in light and in dark helps, and any build error in full.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      placeholder: The page title is set in Source Serif 4, as the usage rules say.
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Your Starlight config
+      description: For the theme, the starlight({ ... }) part of astro.config.mjs. Leave out anything private.
+      render: js
+  - type: input
+    id: version
+    attributes:
+      label: Theme version
+      description: The `version` in `node_modules/@kurvball/starlight-theme/package.json`.
+      placeholder: 0.1.0
+  - type: input
+    id: starlight
+    attributes:
+      label: Astro and Starlight versions
+      placeholder: astro 7.4.13, @astrojs/starlight 0.43.2
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system
+      description: For anything you see in a page.
+      placeholder: Firefox 150 on macOS

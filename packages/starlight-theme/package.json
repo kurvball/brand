@@ -45,7 +45,8 @@
     "styles",
     "marks",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "TRADEMARKS.md"
   ],
   "peerDependencies": {
     "@astrojs/starlight": ">=0.43.0"
