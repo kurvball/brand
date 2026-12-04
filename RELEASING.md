@@ -37,3 +37,5 @@ branch `release/…`.
   [trusted publishing](https://docs.npmjs.com/trusted-publishers) with provenance and no stored token. Turn it on
   only after the package is linked on npmjs.com to this repository and `release.yml`. The workflow runs on Node 24,
   whose npm is new enough.
+- **`NPM_TOKEN`** (an org secret): only for the first publish, which npm needs before it can link a package to
+  trusted publishing. It is a one-time token, deleted right after; once the package is linked, publishing uses none.

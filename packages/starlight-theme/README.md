@@ -1,4 +1,7 @@
-# @kurvball/starlight-theme
+<h1>
+  <img src="https://raw.githubusercontent.com/kurvball/brand/main/marks/kurvball.svg" width="32" height="32" alt="" align="top">
+  @kurvball/starlight-theme
+</h1>
 
 Kurvball's brand for the [Starlight](https://starlight.astro.build) docs of its open-source projects, in one plugin:
 
