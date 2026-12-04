@@ -1,5 +1,11 @@
 # @kurvball/starlight-theme
 
+## 0.1.1
+
+### Patch Changes
+
+- 917ea9a: The package ships `TRADEMARKS.md`, the terms for the marks inside it, which the MIT licence doesn't cover. Its code carries no comments, as Ashlar asks.
+
 ## 0.1.0
 
 ### Minor Changes

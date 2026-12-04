@@ -1,6 +1,6 @@
 {
   "name": "@kurvball/starlight-theme",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Kurvball's brand for the Starlight docs of its open-source projects: colours, type, code blocks, and each project's mark and version in the header.",
   "keywords": [
     "astro",
