@@ -45,6 +45,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_PUBLISH: ${{ vars.NPM_PUBLISH }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           RELEASE_MAIN_BRANCH: ${{ github.event.repository.default_branch }}
       - name: Run CI on the Version Packages PR
         if: steps.changesets.outputs.pr-number != ''
