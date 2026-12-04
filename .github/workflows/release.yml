@@ -4,6 +4,10 @@ on:
   push:
     branches: [main, 'release/*.x']
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     name: Version Packages PR, or release
