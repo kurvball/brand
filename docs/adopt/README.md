@@ -11,6 +11,7 @@ your repository and work through it as one pull request.
 | Oriel | [oriel.md](oriel.md) | Private; adopt now. |
 | Marquee | [marquee.md](marquee.md) | Private; adopt now. |
 | The org page | [org-profile.md](org-profile.md) | Marks shown; rows added as projects go public. |
+| Social previews | [social-previews.md](social-previews.md) | David uploads one image per repository. |
 
 ## What the theme does
 
@@ -39,7 +40,8 @@ https://github.com/kurvball/brand/releases/download/starlight-theme-v0.1.0/kurvb
 4. Open the README with its header from `readme/`.
 5. Build once from a clean Astro cache, then look at the site in light and dark.
 6. Add a changeset.
-7. Ask David to upload `social/<project>.png` as the repository's social preview.
+7. Ask David to upload `social/<project>.png` as the repository's social preview: [social-previews.md](social-previews.md)
+   lists each image and where it goes.
 
 ## Report
 
