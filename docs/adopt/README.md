@@ -29,7 +29,7 @@ your repository and work through it as one pull request.
 It installs from this repository's releases until npm publishing is on:
 
 ```txt title="The theme's address"
-https://github.com/kurvball/brand/releases/download/starlight-theme-v0.1.0/kurvball-starlight-theme-0.1.0.tgz
+https://github.com/kurvball/brand/releases/download/starlight-theme-v0.1.1/kurvball-starlight-theme-0.1.1.tgz
 ```
 
 ## The same in every repository

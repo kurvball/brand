@@ -12,7 +12,7 @@ Do them in this order, on one branch, as one pull request.
 1. **Install the theme.** In `docs/package.json`, add to `devDependencies`:
 
    ```json title="docs/package.json"
-   "@kurvball/starlight-theme": "https://github.com/kurvball/brand/releases/download/starlight-theme-v0.1.0/kurvball-starlight-theme-0.1.0.tgz"
+   "@kurvball/starlight-theme": "https://github.com/kurvball/brand/releases/download/starlight-theme-v0.1.1/kurvball-starlight-theme-0.1.1.tgz"
    ```
 
 2. **Use it in `docs/astro.config.mjs`.** Import the plugin and the root `package.json`, put the plugin first in
