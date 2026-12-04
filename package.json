@@ -17,11 +17,15 @@
   "scripts": {
     "assets": "node scripts/assets.mjs",
     "check:names": "node scripts/private-names.ts",
-    "test": "pnpm --filter @kurvball/starlight-theme test",
+    "test": "node --test test/release.test.ts && pnpm --filter @kurvball/starlight-theme test",
     "example:build": "pnpm --filter starlight-example build",
-    "example:dev": "pnpm --filter starlight-example dev"
+    "example:dev": "pnpm --filter starlight-example dev",
+    "changeset": "changeset",
+    "release:version": "changeset version",
+    "release:publish": "node scripts/release.ts"
   },
   "devDependencies": {
+    "@changesets/cli": "3.0.3",
     "@fontsource-variable/geist-mono": "5.3.0",
     "@fontsource-variable/source-serif-4": "5.3.1",
     "geist": "1.9.2",
