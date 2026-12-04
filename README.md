@@ -13,7 +13,8 @@ The marks, favicons, social previews and shared docs theme of [Kurvball](https:/
 projects. Kurvball keeps its green tile; each project draws its own mark in Kurvball's green on a white tile, on the
 same grid, so the family reads as one.
 
-[Usage rules](GUIDELINES.md) · [Trademarks](TRADEMARKS.md) · [Docs theme](packages/starlight-theme/README.md)
+[Usage rules](GUIDELINES.md) · [Trademarks](TRADEMARKS.md) · [Docs theme](packages/starlight-theme/README.md) ·
+[Adopting the brand](docs/adopt/README.md)
 
 ## What's here
 
@@ -28,6 +29,8 @@ same grid, so the family reads as one.
 | `examples/starlight/` | A docs site dressed by the theme, to see and test it. |
 
 ## Use the brand in a project
+
+Each repository has its own change list in [docs/adopt](docs/adopt/README.md). In short:
 
 1. **Docs.** Add `@kurvball/starlight-theme` and its one plugin call. Its [README](packages/starlight-theme/README.md)
    has the steps.
