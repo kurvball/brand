@@ -10,10 +10,11 @@ Kurvball's brand for the [Starlight](https://starlight.astro.build) docs of its 
 
 ## Install
 
-Kurvball's packages install from their GitHub releases:
+Kurvball's packages install from their GitHub releases. Take the newest `starlight-theme-v…` release from
+[the releases page](https://github.com/kurvball/brand/releases), and add its tarball:
 
 ```sh title="Terminal"
-pnpm add -D https://github.com/kurvball/brand/releases/download/starlight-theme-v0.1.0/kurvball-starlight-theme-0.1.0.tgz
+pnpm add -D https://github.com/kurvball/brand/releases/download/starlight-theme-vX.Y.Z/kurvball-starlight-theme-X.Y.Z.tgz
 ```
 
 It needs `@astrojs/starlight` 0.43 or later.
