@@ -1,6 +1,3 @@
-// Releases @kurvball/starlight-theme from what main holds: tags it, attaches its tarball to a GitHub Release with the
-// version's changelog section as notes, and publishes it to npm when NPM_PUBLISH is on. Run by the Release workflow
-// through Changesets; safe to run again, since it skips what is already done. `--dry-run` prints instead of acting.
 import { spawnSync } from 'node:child_process';
 import { appendFileSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';

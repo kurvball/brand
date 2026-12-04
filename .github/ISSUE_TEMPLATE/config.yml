@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/kurvball/brand/discussions/categories/q-a
+    about: Questions go to Discussions, where the answers stay searchable.
+  - name: Propose an idea
+    url: https://github.com/kurvball/brand/discussions/categories/ideas
+    about: Ideas start in Discussions. An idea the maintainer agrees to becomes an accepted issue.
+  - name: Read the usage rules
+    url: https://github.com/kurvball/brand/blob/main/GUIDELINES.md
+    about: How the marks are built and used, and what the trademark terms allow.
+  - name: Report a security vulnerability
+    url: https://github.com/kurvball/brand/security/advisories/new
+    about: Report it privately, never in a public issue.

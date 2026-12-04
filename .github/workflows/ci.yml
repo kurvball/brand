@@ -32,6 +32,10 @@ jobs:
       - name: A changeset for every change to the theme
         if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'changeset-release/') && github.event.pull_request.user.login != 'dependabot[bot]'
         run: pnpm exec changeset status --since=origin/${{ github.base_ref }}
+      - name: Ashlar, with no baseline
+        run: |
+          test ! -e ashlar.baseline.json || { echo "This repository holds Ashlar at zero: no baseline file."; exit 1; }
+          pnpm exec ashlar check
       - name: The release script and the theme's plugin
         run: pnpm test
       - name: A docs site through the theme

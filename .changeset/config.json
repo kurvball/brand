@@ -2,9 +2,25 @@
   "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
   "baseBranch": "main",
   "access": "public",
-  "ignore": ["starlight-example"],
-  "privatePackages": { "version": false, "tag": false },
-  "changedFilePatterns": ["index.mjs", "index.d.ts", "virtual.d.ts", "components/**", "styles/**", "marks/**", "package.json", "README.md"],
+  "ignore": [
+    "starlight-example"
+  ],
+  "privatePackages": {
+    "version": false,
+    "tag": false
+  },
+  "changedFilePatterns": [
+    "index.mjs",
+    "index.d.ts",
+    "virtual.d.ts",
+    "components/**",
+    "styles/**",
+    "marks/**",
+    "package.json",
+    "README.md",
+    "TRADEMARKS.md",
+    "LICENSE"
+  ],
   "fixed": [],
   "linked": [],
   "updateInternalDependencies": "patch",

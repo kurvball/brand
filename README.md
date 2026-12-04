@@ -13,8 +13,9 @@ The marks, favicons, social previews and shared docs theme of [Kurvball](https:/
 projects. Kurvball keeps its green tile; each project draws its own mark in Kurvball's green on a white tile, on the
 same grid, so the family reads as one.
 
-[Usage rules](GUIDELINES.md) · [Trademarks](TRADEMARKS.md) · [Docs theme](packages/starlight-theme/README.md) ·
-[Adopting the brand](docs/adopt/README.md)
+[Usage rules](GUIDELINES.md) · [Adopting the brand](docs/adopt/README.md) · [Docs theme](packages/starlight-theme/README.md) ·
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](packages/starlight-theme/CHANGELOG.md) ·
+[Trademarks](TRADEMARKS.md)
 
 ## What's here
 
@@ -62,9 +63,10 @@ Each repository has its own change list in [docs/adopt](docs/adopt/README.md). I
 
 ```sh title="Terminal"
 pnpm install
-pnpm assets                               # every mark, lockup, favicon, preview and header
-pnpm --filter @kurvball/starlight-theme test
-pnpm example:build                        # the example site, through the theme
+pnpm assets          # every mark, lockup, favicon, preview and header
+pnpm lint            # private names, and Ashlar with no baseline
+pnpm test            # the release script and the theme
+pnpm example:build   # the example site, through the theme
 ```
 
 ## Licence
