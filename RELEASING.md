@@ -28,6 +28,9 @@ The marks, favicons, previews and docs outside the package are not versioned: th
 
 Check a release before it happens with `node scripts/release.ts --dry-run`.
 
+The workflow runs on `main` and on release lines named `release/<major>.x`, such as `release/1.x`. Name no other
+branch `release/…`.
+
 ## Switches
 
 - **`NPM_PUBLISH`** (a repository variable): `true` publishes to npm as well, through
