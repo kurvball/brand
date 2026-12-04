@@ -47,10 +47,11 @@ export function changelogSection(changelog: string, version: string): string | n
   return body || null;
 }
 
-function tagState(tag: string): 'none' | 'here' | 'elsewhere' {
+function tagState(tag: string): 'none' | 'here' | 'ahead' | 'elsewhere' {
   attempt('git', ['fetch', '--quiet', 'origin', `refs/tags/${tag}:refs/tags/${tag}`]);
   if (!succeeds('git', ['rev-parse', '-q', '--verify', `refs/tags/${tag}`])) return 'none';
-  return succeeds('git', ['merge-base', '--is-ancestor', tag, 'HEAD']) ? 'here' : 'elsewhere';
+  if (succeeds('git', ['merge-base', '--is-ancestor', tag, 'HEAD'])) return 'here';
+  return succeeds('git', ['merge-base', '--is-ancestor', 'HEAD', tag]) ? 'ahead' : 'elsewhere';
 }
 
 export function recordRelease(file: string | undefined, packageName: string, tag: string | null): void {
@@ -95,6 +96,11 @@ function release(): void {
     }
   }
   const state = tagState(tag);
+  if (state === 'ahead') {
+    recordRelease(process.env.CHANGESETS_OUTPUT, manifest.name, null);
+    process.stdout.write(`${tag} is already released from a later commit of this line: nothing to do.\n`);
+    return;
+  }
   if (state === 'elsewhere') {
     throw new Error(`${tag} already exists on another line, so this branch can't release ${manifest.version}: give it the next version with a changeset.`);
   }
