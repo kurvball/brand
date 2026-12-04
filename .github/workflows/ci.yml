@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -27,7 +29,10 @@ jobs:
       - name: No private project names
         run: node scripts/private-names.ts
       - run: pnpm install --frozen-lockfile
-      - name: The theme's plugin
-        run: pnpm --filter @kurvball/starlight-theme test
+      - name: A changeset for every change to the theme
+        if: github.event_name == 'pull_request' && !startsWith(github.head_ref, 'changeset-release/') && github.event.pull_request.user.login != 'dependabot[bot]'
+        run: pnpm exec changeset status --since=origin/${{ github.base_ref }}
+      - name: The release script and the theme's plugin
+        run: pnpm test
       - name: A docs site through the theme
         run: pnpm example:build
